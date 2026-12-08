@@ -137,4 +137,4 @@ Bug reports, suggestions, and contributions are welcome through [GitHub Issues](
 
 Released under the [MIT License](LICENSE). Third-party libraries retain their respective licenses.
 
-**Created by [F404X](https://github.com/F404X).**
+**Created by <picture><source media="(prefers-color-scheme: dark)" srcset="assets/f404x-logo-dark.svg"><source media="(prefers-color-scheme: light)" srcset="assets/f404x-logo-light.svg"><img src="assets/f404x-logo-light.svg" height="20" alt="F404X" align="absmiddle"></picture> [F404X](https://github.com/F404X).**
