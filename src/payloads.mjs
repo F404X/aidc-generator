@@ -1,6 +1,6 @@
 /** Pure QR payload builders. They never make network requests. */
 const safe = value => String(value ?? '').trim();
-const escapeWifi = value => safe(value).replace(/([\\;,:"'])/g, '\\$1');
+const escapeWifi = value => safe(value).replace(/([\\;,:"])/g, '\\$1');
 const escapeVCard = value => safe(value).replace(/\\/g, '\\\\').replace(/\n/g, '\\n').replace(/;/g, '\\;').replace(/,/g, '\\,');
 export const normalizeAscii = value => safe(value).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^\x20-\x7E]/g, '');
 
@@ -30,7 +30,8 @@ export function buildEmail({ to = '', subject = '', body = '' }) {
   const params = new URLSearchParams();
   if (safe(subject)) params.set('subject', safe(subject));
   if (safe(body)) params.set('body', safe(body));
-  return `mailto:${recipient}${params.size ? '?' + params.toString() : ''}`;
+  // mailto needs %20 for spaces; URLSearchParams would write "+".
+  return `mailto:${recipient}${params.size ? '?' + params.toString().replace(/\+/g, '%20') : ''}`;
 }
 
 export function crc16Ccitt(value) {
@@ -69,7 +70,9 @@ export function buildPix({ key = '', name = '', city = '', amount = '', descript
     }
     amountValue = numeric.toFixed(2);
   }
-  const account = emvField('00', 'br.gov.bcb.pix') + emvField('01', pixKey) + (safe(description) ? emvField('02', normalizeAscii(description).slice(0, 30)) : '');
+  const info = normalizeAscii(description).slice(0, 30);
+  const account = emvField('00', 'br.gov.bcb.pix') + emvField('01', pixKey) + (info ? emvField('02', info) : '');
+  if (account.length > 99) throw new Error('The Pix key and description are too long together. Shorten the description or use a shorter key.');
   let payload = emvField('00','01') + emvField('01','11') + emvField('26',account) + emvField('52','0000') + emvField('53','986');
   if (amountValue) payload += emvField('54', amountValue);
   payload += emvField('58','BR') + emvField('59',merchant) + emvField('60',location) + emvField('62',emvField('05','***')) + '6304';

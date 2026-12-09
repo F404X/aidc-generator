@@ -4,7 +4,7 @@
 
 A404DC brings **110 symbologies** into one searchable interface—from everyday QR codes and retail barcodes to specialized formats used in logistics, industry, healthcare, and identification. Choose a format, enter your data, fine-tune its appearance, and download an image or vector file.
 
-**[Try A404DC in your browser](https://d0b3427e.aidc-generator.pages.dev/)** · [Explore the source code](https://github.com/F404X/aidc-generator)
+**[Try A404DC in your browser](https://aidc.f404x.net/)** · [Explore the source code](https://github.com/F404X/aidc-generator)
 
 No account, server-side barcode generation, or installation is required to use the hosted app.
 

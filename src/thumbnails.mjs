@@ -5,10 +5,10 @@
  * once per symbology with BWIPP at scale=1 and displayed as SVG object URLs.
  * No canvas conversion, QR styling, full-resolution images or imported user logos.
  */
-import {ensureEngine} from './engines.mjs?v=1.5.0';
-import {prepareBarcodePayload} from './validation.mjs?v=1.5.0';
-import {encodeRmqr,REQUIRED_OPTIONS} from './symbology-options.mjs?v=1.5.0';
-import {lookupFormat} from './catalog.mjs?v=1.5.0';
+import {ensureEngine} from './engines.mjs';
+import {prepareBarcodePayload} from './validation.mjs';
+import {encodeRmqr,REQUIRED_OPTIONS} from './symbology-options.mjs';
+import {lookupFormat} from './catalog.mjs';
 
 const cache = new Map();
 const queue = [];

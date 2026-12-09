@@ -21,4 +21,4 @@ createServer(async (req,res) => {
     res.writeHead(200, { 'Content-Type':mime[extname(path)] || 'application/octet-stream', 'Cache-Control':'no-cache', 'X-Content-Type-Options':'nosniff' });
     res.end(req.method === 'HEAD' ? undefined : body);
   } catch { res.writeHead(404).end('Not found'); }
-}).listen(port, () => console.log(`AIDC Studio: http://localhost:${port}`));
+}).listen(port, () => console.log(`A404DC: http://localhost:${port}`));

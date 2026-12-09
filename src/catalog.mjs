@@ -891,7 +891,6 @@ export const FORMATS = [
 ];
 
 export const QUICK_IDS = ['qrcode','code128','datamatrix','ean13'];
-export const SIDEBAR_IDS = ['qrcode','code128','ean13','pdf417','datamatrix','azteccode'];
 export const byId = new Map(FORMATS.map(item => [item.id,item]));
 export function lookupFormat(id) { return byId.get(id) || byId.get('qrcode'); }
 export function searchFormats(query='', category='all') {

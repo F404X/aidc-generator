@@ -10,6 +10,7 @@ const dependencies = {
       'https://unpkg.com/bwip-js@4.11.4/dist/bwip-js-min.js',
     ],
     label: 'barcodes',
+    integrity: 'sha384-e1VuyRoRLeveqki66un7qGArmRgF0MWKljJjRgwfnTp54glS4QO3T0piWBbSFyfO',
   },
   qr: {
     ready: () => typeof window.QRCodeStyling === 'function',
@@ -18,6 +19,7 @@ const dependencies = {
       'https://unpkg.com/qr-code-styling@1.9.2/lib/qr-code-styling.js',
     ],
     label: 'custom QR Codes',
+    integrity: 'sha384-P7sw4KeI1SDhOs6wYFsBysIIHFqMTgG4y9vunEfL8ZuV0WhnHsh9MRu9Rso17MtY',
   },
   zip: {
     ready: () => typeof window.JSZip === 'function',
@@ -26,15 +28,19 @@ const dependencies = {
       'https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js',
     ],
     label: 'ZIP files',
+    integrity: 'sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG',
   },
 };
 const pending = new Map();
 
-function injectScript(url, ready) {
+function injectScript(url, ready, integrity) {
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
     script.src = url;
     script.async = true;
+    // Same bytes on every CDN, so one hash covers the fallbacks; a tampered file will not run.
+    script.integrity = integrity;
+    script.crossOrigin = 'anonymous';
     script.referrerPolicy = 'no-referrer';
     let finished = false;
     const finish = (error) => {
@@ -61,7 +67,7 @@ export function ensureEngine(name) {
   const request = (async () => {
     for (const url of dependency.urls) {
       try {
-        await injectScript(url, dependency.ready);
+        await injectScript(url, dependency.ready, dependency.integrity);
         if (dependency.ready()) return;
       } catch { /* Try another trusted CDN. */ }
     }

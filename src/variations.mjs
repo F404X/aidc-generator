@@ -1,6 +1,6 @@
 
 /** Standards-defined sizes and dimensions for the A404DC Variation control. */
-import {RMQR_VERSIONS} from './symbology-options.mjs?v=1.6.0';
+import {RMQR_VERSIONS} from './symbology-options.mjs';
 const numbered=(a,b,label=n=>String(n))=>Array.from({length:b-a+1},(_,i)=>({value:String(a+i),label:label(a+i)}));
 const strings=values=>values.map(value=>({value,label:value}));
 const qr=numbered(1,40,n=>`Version ${n} · ${17+4*n}×${17+4*n}`);

@@ -1,11 +1,11 @@
-import { CATEGORIES, FORMATS, QUICK_IDS, lookupFormat, searchFormats } from './catalog.mjs?v=1.5.0';
-import { TEMPLATES, buildTemplate } from './payloads.mjs?v=1.4.0';
-import { renderCode, svgBlob, svgToRaster } from './renderer.mjs?v=1.5.0';
-import { ensureEngine, warmupEngines } from './engines.mjs?v=1.4.0';
-import { observeThumbnail, unobserveThumbnails } from './thumbnails.mjs?v=1.4.0';
-import {variationSpec} from './variations.mjs?v=1.6.1';
-import {extractDetectedVariation} from './auto-variation.mjs?v=1.6.1';
-import { normalizeHex, contrastRatio, safeFilename, triggerDownload, nextFrame, debounce, debounceWithMaxWait } from './utils.mjs?v=1.6.1';
+import { CATEGORIES, FORMATS, QUICK_IDS, lookupFormat, searchFormats } from './catalog.mjs';
+import { TEMPLATES, buildTemplate } from './payloads.mjs';
+import { renderCode, svgBlob, svgToRaster } from './renderer.mjs';
+import { ensureEngine, warmupEngines } from './engines.mjs';
+import { observeThumbnail, unobserveThumbnails } from './thumbnails.mjs';
+import {variationSpec} from './variations.mjs';
+import {extractDetectedVariation} from './auto-variation.mjs';
+import { normalizeHex, contrastRatio, safeFilename, triggerDownload, nextFrame, debounce, debounceWithMaxWait } from './utils.mjs';
 
 const $ = id => document.getElementById(id);
 const DEFAULTS = Object.freeze({foreground:'#19170E', background:'#FFFFFF', foregroundOpacity:100, backgroundOpacity:100, size:512, margin:16, dotStyle:'square', cornerStyle:'square', correction:'H', barHeight:34, showText:true, logo:null, logoSize:20, logoBlackWhite:false, logoThreshold:145, logoMaxDimension:384, logoPadding:3});
@@ -325,7 +325,7 @@ function syncTemplateUI() {
   details.append(pre);
   container.append(details);
   const updatePreview = () => { if (!hasInput()) { pre.textContent = 'Fill in the fields to view encoded data.'; return; } try { pre.textContent = currentPayload(); } catch (error) {pre.textContent = error.message;} };
-  container.addEventListener('input',updatePreview);
+  container.oninput=updatePreview; // assignment keeps a single handler across rebuilds
   updatePreview();
 }
 function chooseTemplate(template) {
@@ -477,7 +477,7 @@ async function saveSingle(kind) {
     if (kind === 'svg') blob=svgBlob(svg);
     else {
       const mime = kind === 'jpeg' ? 'image/jpeg' : kind === 'webp' ? 'image/webp' : 'image/png';
-      blob=await svgToRaster(svg,mime,state.settings.size,state.settings.background);
+      blob=await svgToRaster(svg,mime,state.settings.size);
       if (blob.type !== mime) {ext='png';toast('Browser does not support that format. Downloading PNG instead.','error');}
     }
     triggerDownload(blob,`${name}.${ext === 'jpeg'?'jpg':ext}`);
@@ -490,7 +490,7 @@ async function copyImage() {
   try {
     if (!window.ClipboardItem || !navigator.clipboard?.write) throw new Error('Copy image requires HTTPS or localhost and a compatible browser.');
     const svg=await ensureResult();
-    const blob=await svgToRaster(svg,'image/png',state.settings.size,state.settings.background);
+    const blob=await svgToRaster(svg,'image/png',state.settings.size);
     await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);
     toast('Image copied to clipboard.');
   } catch(error){toast(error.message,'error');}
@@ -511,6 +511,7 @@ async function downloadBatch() {
   const button=$('downloadBatch'), progress=$('batchProgress');
   state.batchRunning=true;button.disabled=true;
   const format={...state.format}, settings=snapshotSettings();
+  delete settings.captionItems; // batch lines are raw payloads, not the template form
   const zip=new JSZip();
   let succeeded=0;
   const errors=[];
@@ -519,7 +520,7 @@ async function downloadBatch() {
       progress.textContent=`Processing ${i+1} of ${lines.length} codes…`;
       try {
         const svg=await renderCode(format,lines[i],settings);
-        const blob=await svgToRaster(svg,'image/png',settings.size,settings.background);
+        const blob=await svgToRaster(svg,'image/png',settings.size);
         zip.file(`${format.id}-${String(i+1).padStart(3,'0')}.png`,blob);
         succeeded++;
       } catch(error){errors.push(`Line ${i+1}: ${error?.message || 'Unknown error'}`);}

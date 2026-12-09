@@ -24,7 +24,7 @@ test('vCard and mailto are escaped and well formed', () => {
   assert.match(contact, /^BEGIN:VCARD\r\nVERSION:3.0/);
   assert.match(contact, /FN:Maria\\; Silva/);
   assert.match(contact, /END:VCARD$/);
-  assert.equal(buildEmail({to:'foo@example.com', subject:'Olá mundo'}), 'mailto:foo@example.com?subject=Ol%C3%A1+mundo');
+  assert.equal(buildEmail({to:'foo@example.com', subject:'Olá mundo'}), 'mailto:foo@example.com?subject=Ol%C3%A1%20mundo');
   assert.throws(()=>buildEmail({to:'notanemail'}), /valid/);
 });
 
@@ -85,4 +85,10 @@ test('EAN-14 and SSCC-18 include required GS1 AI prefixes and validate check dig
     assert.throws(()=>prepareBarcodePayload(format,wrong),/check digit/i,id);
     assert.throws(()=>prepareBarcodePayload(format,'ABC'),/digits only/i,id);
   }
+});
+
+test('mailto uses %20 for spaces and Pix rejects key+description that overflow field 26', () => {
+  assert.equal(buildEmail({to:'a@b.co', subject:'Hello world', body:'Hi there'}), 'mailto:a@b.co?subject=Hello%20world&body=Hi%20there');
+  assert.throws(() => buildPix({key:'a'.repeat(60)+'@example.com', name:'X', city:'Y', description:'d'.repeat(30)}), /too long together/);
+  assert.equal(buildWifi({ssid:"Bob's", password:'x'}), "WIFI:T:WPA;S:Bob's;P:x;H:false;;");
 });

@@ -1,10 +1,10 @@
 /** Client-only barcode renderers. Encoder libraries are fetched, barcode payloads are not. */
-import { ensureEngine } from './engines.mjs?v=1.3.0';
-import { prepareBarcodePayload } from './validation.mjs?v=1.3.0';
-import { encodeRmqr, REQUIRED_OPTIONS } from './symbology-options.mjs?v=1.3.0';
-import {overlayQrLogo,appendQrCaption} from './qr-extensions.mjs?v=1.5.0';
-import {variationOptions,variationSpec,qrVersion} from './variations.mjs?v=1.6.1';
-import {inferBwipVariation,withDetectedVariation} from './auto-variation.mjs?v=1.6.1';
+import { ensureEngine } from './engines.mjs';
+import { prepareBarcodePayload } from './validation.mjs';
+import { encodeRmqr, REQUIRED_OPTIONS } from './symbology-options.mjs';
+import {overlayQrLogo,appendQrCaption} from './qr-extensions.mjs';
+import {variationOptions,variationSpec,qrVersion} from './variations.mjs';
+import {inferBwipVariation,withDetectedVariation} from './auto-variation.mjs';
 
 const SVG_MIME = 'image/svg+xml;charset=utf-8';
 function drawBwip(format, text, settings, preview) {
@@ -151,7 +151,7 @@ export function sanitizeSvg(markup) {
 export const svgBlob = svg => new Blob([svg], {type: SVG_MIME});
 
 /** Convert a vector result to a high resolution image without changing its ratio. */
-export async function svgToRaster(svg, mime = 'image/png', targetSize = 512, background = '#ffffff') {
+export async function svgToRaster(svg, mime = 'image/png', targetSize = 512) {
   const doc = new DOMParser().parseFromString(svg, 'image/svg+xml');
   const root = doc.documentElement;
   const viewBox = root.getAttribute('viewBox')?.split(/[\s,]+/).map(Number);
