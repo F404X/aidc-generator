@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10110f">
+  <meta name="theme-color" content="#0b1018">
   <meta name="description" content="Generate QR codes, barcodes, and 100+ AIDC symbologies. Customize, preview, export, and batch-create in your browser.">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <title>A404DC — Barcode and QR Generator</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg?v=1.5.0">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -13,31 +13,48 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=1.6.1">
+  <link rel="stylesheet" href="./styles.css?v=1.7.0">
+  <script src="./theme.js?v=1.7.0"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js" integrity="sha384-uTYyvsSSUZeaPhb5RbKlQa0zY/WpX/QHfvg2mczXyBQOpkWPEDy9lczyp+w7SKXu" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
-  <script type="module" src="./src/app.mjs?v=1.6.1"></script>
+  <script type="module" src="./src/app.mjs?v=1.7.0"></script>
 </head>
 <body>
-  <div class="app-shell">
-<div class="main-shell" id="inicio">
-      <header class="topbar">
-        <a class="a404dc-logo" href="#inicio" aria-label="A404DC home" title="A404DC — Barcode and QR code studio">
-          <span class="logo-a">A</span><span class="logo-numerals" aria-hidden="true"><span>4</span><span>0</span><span>4</span></span><span class="logo-dc">DC</span>
-        </a>
-        <nav class="header-nav" aria-label="Main navigation">
-          <a class="header-nav-link active" href="#inicio"><i data-lucide="scan-line"></i><span>Generator</span></a>
-          <button class="header-nav-link" type="button" id="openCatalogSide"><i data-lucide="grid-2x2"></i><span>Formats</span></button>
-          <button class="header-nav-link" type="button" id="goBatchSide"><i data-lucide="layers-2"></i><span>Batch</span></button>
-        </nav>
-        <a class="header-github" href="https://github.com/F404X/aidc-generator" target="_blank" rel="noopener noreferrer" aria-label="A404DC on GitHub"><i data-lucide="github"></i><span>GitHub</span><i data-lucide="arrow-up-right" class="tiny-arrow"></i></a>
-      </header>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar">
+    <div class="shell topbar__inner">
+      <a class="brand" href="#home" aria-label="A404DC home"><svg class="brand__mark" width="28" height="28" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="2" y="2" width="12" height="12" rx="2"/><rect x="18" y="2" width="12" height="12" rx="2"/><rect x="2" y="18" width="12" height="12" rx="2"/><rect class="brand__hollow" x="19.5" y="19.5" width="9" height="9" rx="2"/></svg><span aria-hidden="true">[</span>A404DC<span aria-hidden="true">]</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#generator">Generator</a>
+        <button type="button" id="openCatalogSide">Formats</button>
+        <button type="button" id="goBatchSide">Batch</button>
+      </nav>
+      <div class="topbar__controls">
+        <a class="header-link" href="https://github.com/F404X/aidc-generator" target="_blank" rel="noopener noreferrer" aria-label="A404DC on GitHub"><i data-lucide="github"></i><span>GitHub</span></a>
+        <button id="themeToggle" class="theme-toggle" type="button" aria-label="Switch to light mode"><span aria-hidden="true">◐</span> <span id="themeToggleText">Light mode</span></button>
+      </div>
+    </div>
+  </header>
 
-      <main class="page-content">
-        <section class="hero" aria-labelledby="hero-title"><div class="eyebrow"><span class="eyebrow-mark"></span> ALL-IN-ONE AIDC CODE GENERATOR <i data-lucide="arrow-up-right"></i></div><div class="hero-row"><div><h1 id="hero-title">Every code.<br><em>One workspace<span>.</span></em></h1><p>Build QR codes, barcodes and industrial symbols with complete control. Fast, accurate, and built for real workflows.</p></div><div class="hero-stat" aria-label="Format catalog"><span id="totalFormatCount">100+</span><small>available symbologies<br>and full creative control</small></div></div></section>
+  <main id="main" class="shell">
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero__intro">
+        <div class="eyebrow"><span class="marker"></span>All-in-one AIDC code generator</div>
+        <h1 id="hero-title">Every code.<br><span>One workspace.</span></h1>
+        <p class="hero__summary">Build QR codes, barcodes and industrial symbols with complete control. Fast, accurate, and built for real workflows.</p>
+        <div class="actions">
+          <a class="button button--primary" href="#generator">Start generating <i data-lucide="arrow-down"></i></a>
+          <button class="button" type="button" id="openCatalogHero">Browse formats <i data-lucide="grid-2x2"></i></button>
+        </div>
+      </div>
+      <figure class="portrait" aria-label="Format catalog">
+        <div class="portrait__frame"><div class="hero-stat"><span id="totalFormatCount">110+</span><small>available symbologies<br>and full creative control</small></div></div>
+        <figcaption><span>Runs in your browser</span><span>No account</span></figcaption>
+      </figure>
+    </section>
 
-        <div class="workspace-heading"><div class="section-title"><div class="section-index">01 / WORKSPACE</div><h2>Create a code</h2></div><div class="workspace-note"><i data-lucide="sparkles"></i> Updates as you type</div></div>
-
-        <div class="workbench">
+    <section class="section" id="generator" aria-labelledby="workspace-title">
+      <div class="section__head"><div><p class="eyebrow"><span class="marker"></span>01 / Workspace</p><h2 id="workspace-title">Create a code</h2></div><p class="workspace-note"><i data-lucide="sparkles"></i> Updates as you type</p></div>
+      <div class="workbench">
           <section class="editor-panel" aria-label="Code settings">
             <div class="panel-top"><div><div class="panel-eyebrow">SETTINGS</div><h3>Customize your code</h3></div><button class="icon-btn subtle" type="button" id="resetButton" aria-label="Reset settings" title="Reset settings"><i data-lucide="rotate-ccw"></i></button></div>
             <div class="field-set"><div class="field-heading"><label class="field-label">Symbology</label><span class="field-subtle">Choose a format</span></div><div class="quick-types" id="quickTypes"></div><button class="catalog-trigger" id="openCatalog" type="button"><span><i data-lucide="grid-2x2"></i><span id="formatTriggerLabel">Browse all formats</span></span><span><strong id="formatCountLabel">100+</strong><i data-lucide="chevron-right"></i></span></button></div>
@@ -102,13 +119,23 @@
           </section>
         </div>
 
-        <section class="feature-grid" aria-label="Features"><article><div class="feature-icon"><i data-lucide="zap"></i></div><h3>Made for speed</h3><p>Responsive previews with clear, high-resolution exports.</p></article><article><div class="feature-icon"><i data-lucide="box-select"></i></div><h3>Many symbologies</h3><p>1D, 2D, GS1, retail, industrial and postal formats.</p></article><article><div class="feature-icon"><i data-lucide="palette"></i></div><h3>Your code, your brand</h3><p>Custom colors, QR logos and crisp vector exports.</p></article></section>
-        <footer class="page-footer"><span>A404DC</span><span>Made to turn data into scannable codes.</span><a href="https://github.com/F404X" target="_blank" rel="noopener noreferrer"><svg class="f404x-mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3l8 8h8l8-8 1 14-13 12L3 17zM3 17l9-6 4 18 4-18 9 6"/><g fill="currentColor" stroke="none"><circle cx="4" cy="3" r="1.9"/><circle cx="28" cy="3" r="1.9"/><circle cx="3" cy="17" r="1.9"/><circle cx="29" cy="17" r="1.9"/><circle cx="12" cy="11" r="1.9"/><circle cx="20" cy="11" r="1.9"/></g><circle cx="16" cy="29" r="2.6" fill="#E6C35D" stroke="none"/></svg>F404X <i data-lucide="arrow-up-right"></i></a></footer>
-      </main>
-    </div>
-  </div>
+    </section>
 
-  <div class="modal-backdrop" id="catalogModal" hidden><div class="catalog-modal" role="dialog" aria-modal="true" aria-labelledby="catalogTitle"><div class="modal-head"><div><span class="panel-eyebrow">SYMBOLOGY LIBRARY</span><h2 id="catalogTitle">Find your format<span class="brand-accent">.</span></h2><p>Explore formats for identification, tracking, payments, and beyond.</p></div><button type="button" class="modal-close icon-btn" id="closeCatalog" aria-label="Close library"><i data-lucide="x"></i></button></div><div class="catalog-search"><i data-lucide="search"></i><input id="catalogSearchInput" type="search" placeholder="Search by name, standard, or application..." autocomplete="off"><kbd>ESC</kbd></div><div class="catalog-filters" id="catalogFilters" role="group" aria-label="Filtrar por categoria"></div><div class="catalog-result-head"><span id="catalogResultCount">All formats</span><span>CLICK TO SELECT</span></div><div class="catalog-results" id="catalogResults"></div><div class="modal-footer"><span><i data-lucide="info"></i> Specialized standards require correctly formatted inputs.</span><button type="button" id="modalCancel">Close</button></div></div></div>
+    <section class="section" aria-label="Features">
+      <div class="toolkit">
+        <article class="toolkit__group"><div class="feature-icon"><i data-lucide="zap"></i></div><h3>Made for speed</h3><p>Responsive previews with clear, high-resolution exports.</p></article>
+        <article class="toolkit__group"><div class="feature-icon"><i data-lucide="box-select"></i></div><h3>Many symbologies</h3><p>1D, 2D, GS1, retail, industrial and postal formats.</p></article>
+        <article class="toolkit__group"><div class="feature-icon"><i data-lucide="palette"></i></div><h3>Your code, your brand</h3><p>Custom colors, QR logos and crisp vector exports.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shell footer">
+    <p>A404DC · Made to turn data into scannable codes.</p>
+    <a href="https://github.com/F404X" target="_blank" rel="noopener noreferrer"><svg class="f404x-mark" width="18" height="18" viewBox="0 0 32 32" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3l8 8h8l8-8 1 14-13 12L3 17zM3 17l9-6 4 18 4-18 9 6"/><g fill="currentColor" stroke="none"><circle cx="4" cy="3" r="1.9"/><circle cx="28" cy="3" r="1.9"/><circle cx="3" cy="17" r="1.9"/><circle cx="29" cy="17" r="1.9"/><circle cx="12" cy="11" r="1.9"/><circle cx="20" cy="11" r="1.9"/></g><circle cx="16" cy="29" r="2.6" fill="#E6C35D" stroke="none"/></svg>F404X <i data-lucide="arrow-up-right"></i></a>
+  </footer>
+
+    <div class="modal-backdrop" id="catalogModal" hidden><div class="catalog-modal" role="dialog" aria-modal="true" aria-labelledby="catalogTitle"><div class="modal-head"><div><span class="panel-eyebrow">SYMBOLOGY LIBRARY</span><h2 id="catalogTitle">Find your format<span class="brand-accent">.</span></h2><p>Explore formats for identification, tracking, payments, and beyond.</p></div><button type="button" class="modal-close icon-btn" id="closeCatalog" aria-label="Close library"><i data-lucide="x"></i></button></div><div class="catalog-search"><i data-lucide="search"></i><input id="catalogSearchInput" type="search" placeholder="Search by name, standard, or application..." autocomplete="off"><kbd>ESC</kbd></div><div class="catalog-filters" id="catalogFilters" role="group" aria-label="Filtrar por categoria"></div><div class="catalog-result-head"><span id="catalogResultCount">All formats</span><span>CLICK TO SELECT</span></div><div class="catalog-results" id="catalogResults"></div><div class="modal-footer"><span><i data-lucide="info"></i> Specialized standards require correctly formatted inputs.</span><button type="button" id="modalCancel">Close</button></div></div></div>
   <div class="toast-stack" id="toastStack" role="status" aria-live="polite"></div>
 </body>
 </html>

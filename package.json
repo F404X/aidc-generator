@@ -1,6 +1,6 @@
 {
   "name": "aidc-generator",
-  "version": "1.6.1",
+  "version": "1.7.0",
   "private": true,
   "description": "A404DC browser-based generator for 110 barcode, QR and AIDC symbologies",
   "type": "module",

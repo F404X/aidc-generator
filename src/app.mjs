@@ -608,7 +608,7 @@ function attachEvents() {
   $('logoPadding').addEventListener('input',e=>{
     state.settings.logoPadding=Number(e.target.value);$('logoPaddingOutput').textContent=e.target.value+' px';changed();
   });
-  for(const id of ['openCatalog','openCatalogSide']) $(id).addEventListener('click',openCatalog);
+  for(const id of ['openCatalog','openCatalogSide','openCatalogHero']) $(id).addEventListener('click',openCatalog);
   for(const id of ['closeCatalog','modalCancel']) $(id).addEventListener('click',closeCatalog);
   $('catalogModal').addEventListener('mousedown',e=>{if(e.target===$('catalogModal'))closeCatalog();});
   $('catalogSearchInput').addEventListener('input',debounce(renderCatalog,110));
